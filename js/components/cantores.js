@@ -1,4 +1,4 @@
-import { StorageService } from '../services/storage.js';
+﻿import { StorageService } from './services/storage.js';
 
 export const CantoresComponent = {
     async render() {
@@ -16,7 +16,7 @@ export const CantoresComponent = {
                         <button type="submit" class="btn btn-success">Cadastrar Cantor</button>
                     </form>
                 ` : `
-                    <p class="info-notice">🔒 Faça login na aba <strong>Área Admin</strong> para cadastrar ou remover cantores.</p>
+                    <p class="info-notice">ðŸ”’ FaÃ§a login na aba <strong>Ãrea Admin</strong> para cadastrar ou remover cantores.</p>
                 `}
 
                 <div class="table-responsive">
@@ -25,7 +25,7 @@ export const CantoresComponent = {
                             <tr>
                                 <th>Nome do Cantor(a)</th>
                                 <th>Status</th>
-                                ${isAdmin ? '<th>Ações</th>' : ''}
+                                ${isAdmin ? '<th>AÃ§Ãµes</th>' : ''}
                             </tr>
                         </thead>
                         <tbody>
@@ -70,3 +70,6 @@ export const CantoresComponent = {
         });
     }
 };
+
+
+

@@ -1,6 +1,6 @@
-{
+﻿{
   "version": 2,
-  "routes": [
-    { "src": "/(.*)", "dest": "/index.html" }
+  "rewrites": [
+    { "source": "/((?!assets|components|services|css|js|sw.js|manifest.json|app.js|index.html).*)", "destination": "/index.html" }
   ]
 }
