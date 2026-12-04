@@ -1,19 +1,19 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escala Musical</title>
-    <link rel="stylesheet" href="/assets/css/styles.css">
-    <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#6c7a89">
+    <title>Escala Grupo Musical</title>
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#1a365d">
 </head>
 <body>
     <div id="app">
         <header>
             <div class="header-left">
                 <h1>Escala Musical</h1>
-                <button id="btn-install-pwa" class="btn-install" style="display: none;" title="Instalar Aplicativo no Dispositivo">
+                <button id="btn-install-pwa" class="btn-install" title="Instalar Aplicativo no Dispositivo">
                     📲 Baixar App
                 </button>
             </div>
@@ -32,7 +32,7 @@
             </section>
         </main>
         <footer>
-            <p>&copy; 2026 - Escala Musical - Por Lavinya Sannliver</p>
+            <p>&copy; 2026 - Escala Grupo Musical</p>
         </footer>
     </div>
 
@@ -40,48 +40,36 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
     
     <!-- App Scripts & PWA Service Worker -->
-    <script type="module" src="app.js"></script>
+    <script type="module" src="./app.js"></script>
     <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('Service Worker registrado:', reg.scope))
-                    .catch(err => console.log('Erro SW:', err));
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js")
+                    .then(reg => console.log("Service Worker registrado:", reg.scope))
+                    .catch(err => console.log("Erro SW:", err));
             });
         }
 
-        // Captura de evento de instalação PWA
         let deferredPrompt;
-        const installBtn = document.getElementById('btn-install-pwa');
+        const installBtn = document.getElementById("btn-install-pwa");
 
-        window.addEventListener('beforeinstallprompt', (e) => {
+        window.addEventListener("beforeinstallprompt", (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            if (installBtn) {
-                installBtn.style.display = 'inline-flex';
-            }
         });
 
         if (installBtn) {
-            installBtn.addEventListener('click', async () => {
+            installBtn.addEventListener("click", async () => {
                 if (deferredPrompt) {
                     deferredPrompt.prompt();
                     const { outcome } = await deferredPrompt.userChoice;
-                    if (outcome === 'accepted') {
-                        console.log('Usuário aceitou a instalação do PWA');
-                    }
+                    console.log("Resultado da instalação:", outcome);
                     deferredPrompt = null;
-                    installBtn.style.display = 'none';
+                } else {
+                    alert("Para instalar o app no seu celular ou computador, clique no menu do seu navegador (três pontinhos ou compartilhar) e selecione \"Adicionar à Tela Inicial\" ou \"Instalar Aplicativo\".");
                 }
             });
         }
-
-        window.addEventListener('appinstalled', () => {
-            if (installBtn) {
-                installBtn.style.display = 'none';
-            }
-            console.log('PWA instalado com sucesso.');
-        });
     </script>
 </body>
 </html>

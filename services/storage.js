@@ -1,6 +1,7 @@
 // Serviço de Armazenamento Híbrido (LocalStorage com suporte a async para futura integração Firebase)
 const STORAGE_KEY_CANTORES = 'escala_cantores';
 const STORAGE_KEY_HINOS = 'escala_hinos';
+const STORAGE_KEY_ESCALAS = 'escala_escalas';
 const STORAGE_KEY_AUTH = 'escala_auth_user';
 
 export const StorageService = {
@@ -78,6 +79,68 @@ export const StorageService = {
         hinos = hinos.filter(h => h.id !== id);
         localStorage.setItem(STORAGE_KEY_HINOS, JSON.stringify(hinos));
         return true;
+    },
+
+    // --- ESCALAS (Sprint 2) ---
+    async getEscalas() {
+        try {
+            const data = localStorage.getItem(STORAGE_KEY_ESCALAS);
+            return data ? JSON.parse(data) : [];
+        } catch (e) {
+            console.error('Erro ao buscar escalas:', e);
+            return [];
+        }
+    },
+
+    async saveEscala(escalaData) {
+        const escalas = await this.getEscalas();
+        const novaEscala = {
+            id: 'esc_' + Date.now(),
+            dataDomingo: escalaData.dataDomingo,
+            cantorPrincipal: escalaData.cantorPrincipal,
+            backingVocals: escalaData.backingVocals || [],
+            hinos: escalaData.hinos || [],
+            observacoes: escalaData.observacoes ? escalaData.observacoes.trim() : '',
+            criadaEm: new Date().toISOString()
+        };
+        escalas.push(novaEscala);
+        escalas.sort((a, b) => new Date(b.dataDomingo) - new Date(a.dataDomingo));
+        localStorage.setItem(STORAGE_KEY_ESCALAS, JSON.stringify(escalas));
+        return novaEscala;
+    },
+
+    async deleteEscala(id) {
+        let escalas = await this.getEscalas();
+        escalas = escalas.filter(e => e.id !== id);
+        localStorage.setItem(STORAGE_KEY_ESCALAS, JSON.stringify(escalas));
+        return true;
+    },
+
+    // Motor de Alerta Inteligente de Histórico de Hinos (US-04)
+    async verificarHistoricoHino(hinoId) {
+        const escalas = await this.getEscalas();
+        const hoje = new Date();
+        let ultimaVez = null;
+
+        for (const esc of escalas) {
+            const contemHino = esc.hinos && esc.hinos.some(h => h.id === hinoId);
+            if (contemHino) {
+                const dataEscala = new Date(esc.dataDomingo + 'T00:00:00');
+                if (dataEscala < hoje) {
+                    const diffTime = Math.abs(hoje - dataEscala);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    const diffWeeks = Math.floor(diffDays / 7);
+                    
+                    ultimaVez = {
+                        dataDomingo: esc.dataDomingo,
+                        diasAtras: diffDays,
+                        semanasAtras: diffWeeks
+                    };
+                    break;
+                }
+            }
+        }
+        return ultimaVez;
     },
 
     // --- AUTH / ADMIN ---
