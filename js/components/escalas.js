@@ -7,7 +7,7 @@ export const EscalasComponent = {
 
         return `
             <div class="card" style="margin-top: 1.5rem; border-left: 6px solid var(--secondary-color);">
-                <div class="whatsapp-card" id="whatsapp-card-${esc.id}" style="background: #ffffff; padding: 1.8rem; border-radius: 10px; border: 1px solid #e2e8f0;">
+                <div style="background: #ffffff; padding: 1.8rem; border-radius: 10px; border: 1px solid #e2e8f0;">
                     <div style="text-align: center; border-bottom: 2px solid #f7d6df; padding-bottom: 1rem; margin-bottom: 1.2rem;">
                         <h3 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 0.2rem;">🎵 ESCALA DO LOUVOR 🎵</h3>
                         <p style="color: #64748b; font-size: 1rem; font-weight: 600;">📅 Domingo: ${dataFormatada}</p>
@@ -26,16 +26,13 @@ export const EscalasComponent = {
                     </div>
 
                     ${esc.observacoes ? `<p style="font-style: italic; color: #475569; margin-bottom: 1rem;">📌 <strong>Obs:</strong> ${esc.observacoes}</p>` : ""}
-                    
-                    <div style="text-align: center; margin-top: 1.5rem; padding-top: 0.8rem; border-top: 1px solid #e2e8f0; font-size: 0.85rem; color: #94a3b8;">
-                        Escala Grupo Musical • Gerado digitalmente
-                    </div>
                 </div>
 
-                <div style="display: flex; gap: 1rem; margin-top: 1.2rem; justify-content: flex-end; align-items: center;">
-                    <button class="btn btn-success btn-gerar-foto" data-id="${esc.id}">📷 Baixar Imagem para WhatsApp</button>
-                    ${isAdmin ? `<button class="btn btn-sm btn-danger btn-delete-escala" data-id="${esc.id}">Excluir</button>` : ""}
-                </div>
+                ${isAdmin ? `
+                    <div style="display: flex; gap: 1rem; margin-top: 1.2rem; justify-content: flex-end; align-items: center;">
+                        <button class="btn btn-sm btn-danger btn-delete-escala" data-id="${esc.id}">Excluir Escala</button>
+                    </div>
+                ` : ``}
             </div>
         `;
     },
@@ -189,39 +186,6 @@ export const EscalasComponent = {
                 if (confirm("Deseja realmente excluir esta escala?")) {
                     await StorageService.deleteEscala(id);
                     if (onStateChange) onStateChange();
-                }
-            });
-        });
-
-        document.querySelectorAll(".btn-gerar-foto").forEach(btn => {
-            btn.addEventListener("click", async (e) => {
-                const id = e.target.getAttribute("data-id");
-                const cardEl = document.getElementById(`whatsapp-card-${id}`);
-                if (cardEl && window.html2canvas) {
-                    const originalText = e.target.textContent;
-                    e.target.textContent = "⏳ Gerando imagem...";
-                    e.target.disabled = true;
-
-                    try {
-                        const canvas = await window.html2canvas(cardEl, { 
-                            scale: 3,
-                            useCORS: true,
-                            backgroundColor: "#ffffff"
-                        });
-                        
-                        const link = document.createElement("a");
-                        link.download = `escala-louvor-${id}.png`;
-                        link.href = canvas.toDataURL("image/png");
-                        link.click();
-                    } catch (err) {
-                        console.error("Erro ao gerar imagem:", err);
-                        alert("Erro ao gerar imagem da escala.");
-                    } finally {
-                        e.target.textContent = originalText;
-                        e.target.disabled = false;
-                    }
-                } else {
-                    alert("Biblioteca html2canvas não encontrada.");
                 }
             });
         });

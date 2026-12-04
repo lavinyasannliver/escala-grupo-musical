@@ -25,32 +25,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 const escalaDestaque = escalas.length > 0 ? escalas[0] : null;
 
                 mainContent.innerHTML = `
-                    <section class="card" style="text-align: center; background: linear-gradient(135deg, #1a365d 0%, #2c4c7c 100%); color: white; padding: 2.5rem 1.5rem;">
-                        <h2 style="color: #ffffff; font-size: 1.8rem; margin-bottom: 0.5rem;">🎵 Escala do Grupo Musical 🎵</h2>
-                        <p style="color: #f7d6df; font-size: 1.05rem; margin-bottom: 1.5rem;">Acompanhe os cultos, vocalistas e hinos da semana de forma rápida e prática.</p>
-                        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                            <a href="#escalas" class="btn btn-primary" style="background-color: #b84a62; text-decoration: none;">Ver Todas as Escalas</a>
-                            <a href="#hinos" class="btn btn-secondary" style="background-color: rgba(255,255,255,0.2); color: white; text-decoration: none;">Consultar Repertório</a>
-                        </div>
-                    </section>
+                    <div style="margin-bottom: 1.5rem; text-align: center;">
+                        <h2 style="color: var(--primary-color); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.3rem;">🎵 Escala da Semana 🎵</h2>
+                        <p style="color: #64748b; font-size: 0.95rem;">Confira abaixo os vocalistas e hinos escalados para o culto.</p>
+                    </div>
 
-                    <section class="card" style="margin-top: 2rem;">
-                        <h3 style="color: var(--primary-color); font-size: 1.3rem; margin-bottom: 1rem; text-align: center;">⭐ Próxima Escala em Destaque</h3>
-                        ${!escalaDestaque ? `
-                            <div style="text-align: center; padding: 2rem; color: #718096;">
-                                <p>Nenhuma escala cadastrada para o próximo culto ainda.</p>
-                                <p style="font-size: 0.9rem; margin-top: 0.5rem;">O líder responsável atualizará em breve.</p>
-                            </div>
-                        ` : `
-                            <div>
-                                ${EscalasComponent.renderCardHtml(escalaDestaque)}
-                            </div>
-                        `}
-                    </section>
+                    ${!escalaDestaque ? `
+                        <section class="card" style="text-align: center; padding: 2.5rem 1rem;">
+                            <p style="font-size: 1.05rem; color: #4a5568; margin-bottom: 0.5rem;">Nenhuma escala cadastrada no momento.</p>
+                            <p style="font-size: 0.85rem; color: #718096;">O líder atualizará em breve.</p>
+                        </section>
+                    ` : `
+                        <div>
+                            ${EscalasComponent.renderCardHtml(escalaDestaque)}
+                        </div>
+                    `}
+
+                    <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                        <a href="#escalas" class="btn btn-primary" style="text-decoration: none;">Ver Histórico de Escalas</a>
+                        <a href="#hinos" class="btn btn-secondary" style="text-decoration: none;">Consultar Repertório</a>
+                    </div>
                 `;
-                if (escalaDestaque) {
-                    EscalasComponent.initListeners(renderRoute);
-                }
                 break;
 
             case "#escalas":
