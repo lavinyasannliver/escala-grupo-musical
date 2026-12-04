@@ -1,4 +1,4 @@
-﻿// Roteador SPA e Controlador Principal da Aplicação Escala Grupo Musical
+// Roteador SPA e Controlador Principal da Aplicação Escala Grupo Musical
 import { StorageService } from "./services/storage.js";
 import { AuthComponent } from "./components/auth.js";
 import { CantoresComponent } from "./components/cantores.js";
@@ -22,14 +22,52 @@ document.addEventListener("DOMContentLoaded", () => {
         switch (hash) {
             case "#home":
                 mainContent.innerHTML = `
-                    <section class="card">
-                        <h2>Bem-vindo ao Escala Grupo Musical</h2>
-                        <p>Sistema leve e responsivo para organização de cultos, vocalistas e repertório de hinos.</p>
-                        <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid #f7d6df;">
-                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                            <a href="#escalas" class="btn btn-primary" style="text-decoration:none;">Montar / Ver Escalas</a>
-                            <a href="#cantores" class="btn btn-secondary" style="text-decoration:none;">Gerenciar Cantores</a>
-                            <a href="#hinos" class="btn btn-secondary" style="text-decoration:none;">Repertório de Hinos</a>
+                    <section class="home-hero">
+                        <div class="hero-copy">
+                            <span class="eyebrow">ORGANIZAÇÃO • MÚSICA • COMUNIDADE</span>
+                            <h2>Uma equipe em harmonia começa com uma boa organização.</h2>
+                            <p>Organize as escalas dos cultos, acompanhe os vocalistas e mantenha o repertório de hinos sempre à mão.</p>
+                            <a href="#escalas" class="btn btn-primary hero-cta">Acessar escalas <span aria-hidden="true">→</span></a>
+                        </div>
+                        <div class="hero-art" aria-hidden="true">
+                            <div class="music-orbit orbit-one"></div>
+                            <div class="music-orbit orbit-two"></div>
+                            <div class="music-note">♪</div>
+                            <span class="art-caption">Servir com excelência</span>
+                        </div>
+                    </section>
+
+                    <section class="home-section" aria-labelledby="quick-access-title">
+                        <div class="section-heading">
+                            <span class="eyebrow">SEU ESPAÇO DE ORGANIZAÇÃO</span>
+                            <h2 id="quick-access-title">O que você deseja fazer?</h2>
+                            <p>Acesse rapidamente as principais áreas do sistema.</p>
+                        </div>
+                        <div class="quick-grid">
+                            <a class="quick-card quick-card-featured" href="#escalas">
+                                <span class="quick-icon" aria-hidden="true">♫</span>
+                                <span class="quick-card-title">Escalas</span>
+                                <span class="quick-card-description">Monte, consulte e organize as equipes dos cultos.</span>
+                                <span class="quick-card-link">Acessar área <span aria-hidden="true">→</span></span>
+                            </a>
+                            <a class="quick-card" href="#cantores">
+                                <span class="quick-icon" aria-hidden="true">♬</span>
+                                <span class="quick-card-title">Cantores</span>
+                                <span class="quick-card-description">Gerencie os participantes da equipe musical.</span>
+                                <span class="quick-card-link">Acessar área <span aria-hidden="true">→</span></span>
+                            </a>
+                            <a class="quick-card" href="#hinos">
+                                <span class="quick-icon" aria-hidden="true">♪</span>
+                                <span class="quick-card-title">Repertório de hinos</span>
+                                <span class="quick-card-description">Consulte e mantenha os hinos organizados.</span>
+                                <span class="quick-card-link">Acessar área <span aria-hidden="true">→</span></span>
+                            </a>
+                            <a class="quick-card" href="#admin">
+                                <span class="quick-icon" aria-hidden="true">⌘</span>
+                                <span class="quick-card-title">Área administrativa</span>
+                                <span class="quick-card-description">Acesse as ferramentas de gerenciamento.</span>
+                                <span class="quick-card-link">Acessar área <span aria-hidden="true">→</span></span>
+                            </a>
                         </div>
                     </section>
                 `;

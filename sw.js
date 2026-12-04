@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = "escala-musical-v2";
+const CACHE_NAME = "escala-musical-v3";
 const ASSETS_To_CACHE = [
     "./index.html",
     "./js/app.js",
@@ -24,5 +24,13 @@ self.addEventListener("fetch", (event) => {
         caches.match(event.request).then((response) => {
             return response || fetch(event.request);
         })
+    );
+});
+
+\nself.addEventListener("activate", (event) => {
+    event.waitUntil(
+        caches.keys().then((keys) =>
+            Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+        )
     );
 });

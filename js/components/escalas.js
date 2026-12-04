@@ -28,7 +28,7 @@ export const EscalasComponent = {
                                 </select>
                             </div>
                             <div class="form-group full-width">
-                                <label>Backing Vocals (Selecione atÃ© 3 ou mais)</label>
+                                <label>Backing Vocals (Selecione até 3 ou mais)</label>
                                 <div class="checkbox-group" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
                                     ${cantores.map(c => `
                                         <label style="font-weight: normal; display: flex; align-items: center; gap: 0.3rem;">
@@ -38,7 +38,7 @@ export const EscalasComponent = {
                                 </div>
                             </div>
                             <div class="form-group full-width">
-                                <label>Hinos do Culto (Selecione atÃ© 3 hinos)</label>
+                                <label>Hinos do Culto (Selecione até 3 hinos)</label>
                                 <div id="hinos-container" style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.5rem;">
                                     <div class="hino-select-row" style="display: flex; gap: 1rem; align-items: center;">
                                         <select name="hino-item" class="form-control hino-dropdown" required>
@@ -49,14 +49,14 @@ export const EscalasComponent = {
                                     </div>
                                     <div class="hino-select-row" style="display: flex; gap: 1rem; align-items: center;">
                                         <select name="hino-item" class="form-control hino-dropdown">
-                                            <option value="">Selecione o 2Âº hino (opcional)...</option>
+                                            <option value="">Selecione o 2º hino (opcional)...</option>
                                             ${hinos.map(h => `<option value="${h.id}">${h.titulo} (Tom: ${h.tom})</option>`).join('')}
                                         </select>
                                         <span class="hino-alerta" style="font-size: 0.85rem; font-weight: 600; min-width: 220px;"></span>
                                     </div>
                                     <div class="hino-select-row" style="display: flex; gap: 1rem; align-items: center;">
                                         <select name="hino-item" class="form-control hino-dropdown">
-                                            <option value="">Selecione o 3Âº hino (opcional)...</option>
+                                            <option value="">Selecione o 3º hino (opcional)...</option>
                                             ${hinos.map(h => `<option value="${h.id}">${h.titulo} (Tom: ${h.tom})</option>`).join('')}
                                         </select>
                                         <span class="hino-alerta" style="font-size: 0.85rem; font-weight: 600; min-width: 220px;"></span>
@@ -64,8 +64,8 @@ export const EscalasComponent = {
                                 </div>
                             </div>
                             <div class="form-group full-width">
-                                <label for="esc-obs">ObservaÃ§Ãµes do Culto (Ex: Santa Ceia, Ensaio Geral)</label>
-                                <input type="text" id="esc-obs" placeholder="Ex: Culto especial de missÃµes" class="form-control">
+                                <label for="esc-obs">Observações do Culto (Ex: Santa Ceia, Ensaio Geral)</label>
+                                <input type="text" id="esc-obs" placeholder="Ex: Culto especial de missões" class="form-control">
                             </div>
                             <div class="form-group full-width">
                                 <button type="submit" class="btn btn-primary">Salvar Escala</button>
@@ -73,29 +73,29 @@ export const EscalasComponent = {
                         </form>
                     </div>
                 ` : `
-                    <p class="info-notice">ðŸ”’ FaÃ§a login na <strong>Ãrea Admin</strong> para montar e gerenciar escalas.</p>
+                    <p class="info-notice">🔒 Faça login na <strong>Área Admin</strong> para montar e gerenciar escalas.</p>
                 `}
 
                 <div class="escalas-list" style="margin-top: 2rem;">
                     <h3>Escalas Cadastradas</h3>
-                    ${escalas.length === 0 ? `<p style="margin-top: 1rem; color: #718096;">Nenhuma escala cadastrada atÃ© o momento.</p>` :
+                    ${escalas.length === 0 ? `<p style="margin-top: 1rem; color: #718096;">Nenhuma escala cadastrada até o momento.</p>` :
                         escalas.map(esc => {
                             const dataFormatada = new Date(esc.dataDomingo + 'T00:00:00').toLocaleDateString('pt-BR');
                             return `
                                 <div class="card escala-item" id="escala-${esc.id}" style="margin-top: 1rem; border-left: 5px solid var(--secondary-color);">
                                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-                                        <h4 style="color: var(--primary-color); font-size: 1.2rem;">ðŸ“… Domingo: ${dataFormatada}</h4>
+                                        <h4 style="color: var(--primary-color); font-size: 1.2rem;">📅 Domingo: ${dataFormatada}</h4>
                                         ${isAdmin ? `<button class="btn btn-sm btn-danger btn-delete-escala" data-id="${esc.id}">Excluir Escala</button>` : ''}
                                     </div>
                                     <p style="margin-top: 0.5rem;"><strong>Cantor(a) Principal:</strong> ${esc.cantorPrincipal}</p>
                                     <p><strong>Backing Vocals:</strong> ${esc.backingVocals.length > 0 ? esc.backingVocals.join(', ') : 'Nenhum'}</p>
                                     <p><strong>Hinos:</strong></p>
                                     <ul style="margin-left: 1.5rem; margin-bottom: 0.5rem;">
-                                        ${esc.hinos.map(h => `<li><strong>${h.titulo}</strong> (Tom: ${h.tom} - VersÃ£o: ${h.versao || 'Geral'})</li>`).join('')}
+                                        ${esc.hinos.map(h => `<li><strong>${h.titulo}</strong> (Tom: ${h.tom} - Versão: ${h.versao || 'Geral'})</li>`).join('')}
                                     </ul>
                                     ${esc.observacoes ? `<p><strong>Obs:</strong> ${esc.observacoes}</p>` : ''}
                                     <div style="margin-top: 1rem;">
-                                        <button class="btn btn-sm btn-success btn-gerar-foto" data-id="${esc.id}">ðŸ“· Gerar Foto para WhatsApp</button>
+                                        <button class="btn btn-sm btn-success btn-gerar-foto" data-id="${esc.id}">📷 Gerar Foto para WhatsApp</button>
                                     </div>
                                 </div>
                             `;
@@ -121,16 +121,16 @@ export const EscalasComponent = {
 
                 const historico = await StorageService.verificarHistoricoHino(hinoId);
                 if (historico) {
-                    alertaSpan.textContent = `âš ï¸ Cantado hÃ¡ ${historico.semanasAtras} sem. (${new Date(historico.dataDomingo + 'T00:00:00').toLocaleDateString('pt-BR')})`;
+                    alertaSpan.textContent = `⚠️ Cantado há ${historico.semanasAtras} sem. (${new Date(historico.dataDomingo + 'T00:00:00').toLocaleDateString('pt-BR')})`;
                     alertaSpan.style.color = '#c0392b';
                 } else {
-                    alertaSpan.textContent = `âœ… Hino nÃ£o cantado recentemente`;
+                    alertaSpan.textContent = `✅ Hino não cantado recentemente`;
                     alertaSpan.style.color = '#27ae60';
                 }
             });
         });
 
-        // FormulÃ¡rio de salvar escala
+        // Formulário de salvar escala
         const form = document.getElementById('form-add-escala');
         if (form) {
             form.addEventListener('submit', async (e) => {
@@ -179,7 +179,7 @@ export const EscalasComponent = {
             });
         });
 
-        // GeraÃ§Ã£o de imagem da escala (Sprint 3 / IntegraÃ§Ã£o html2canvas prÃ©via)
+        // Geração de imagem da escala (Sprint 3 / Integração html2canvas prévia)
         document.querySelectorAll('.btn-gerar-foto').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 const id = e.target.getAttribute('data-id');
@@ -197,7 +197,7 @@ export const EscalasComponent = {
                         alert('Erro ao gerar imagem da escala.');
                     }
                 } else {
-                    alert('Biblioteca html2canvas nÃ£o carregada ou elemento nÃ£o encontrado.');
+                    alert('Biblioteca html2canvas não carregada ou elemento não encontrado.');
                 }
             });
         });
