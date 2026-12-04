@@ -4,15 +4,15 @@ export const AuthComponent = {
     render() {
         const isAdmin = StorageService.isAdminAuthenticated();
         return `
-            <div class="card auth-card">
-                <h3>Área Administrativa (Líder / Assistente)</h3>
+            <div class="card auth-card" style="margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 0.5rem; color: var(--primary-color);">Área Administrativa (Líder / Assistente)</h3>
                 ${isAdmin ? `
                     <p class="success-msg" style="margin-top: 1rem;">Você está autenticado como Administrador.</p>
-                    <button id="btn-logout" class="btn btn-danger" style="margin-top: 0.5rem;">Sair / Bloquear Edição</button>
+                    <button id="btn-logout" class="btn btn-danger" style="margin-top: 0.8rem;">Sair / Bloquear Edição</button>
                 ` : `
-                    <p style="margin-top: 0.5rem; margin-bottom: 1rem;">Digite a senha de acesso administrativo para cadastrar e gerenciar cantores e hinos.</p>
-                    <div class="form-group" style="margin-bottom: 1rem;">
-                        <label for="admin-pin">Senha / PIN:</label>
+                    <p style="margin-top: 0.5rem; margin-bottom: 1.2rem; color: #64748b;">Digite a senha de acesso administrativo para cadastrar e gerenciar cantores e hinos.</p>
+                    <div class="form-group" style="margin-bottom: 1.2rem;">
+                        <label for="admin-pin" style="font-weight: 600; color: var(--primary-color);">Senha / PIN:</label>
                         <input type="password" id="admin-pin" placeholder="Ex: 1234" class="form-control" style="margin-top: 0.3rem;">
                     </div>
                     <button id="btn-login" class="btn btn-primary">Entrar como Admin</button>
