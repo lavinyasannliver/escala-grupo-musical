@@ -247,3 +247,20 @@ footer {
     }
 }
 
+
+
+/* Protecao contra transbordo de texto no celular */
+body, p, h1, h2, h3, h4, th, td, span, a, label, input, select {
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+.data-table th, .data-table td {
+    white-space: normal !important;
+    word-break: break-word;
+}
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+

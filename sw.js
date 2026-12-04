@@ -1,4 +1,4 @@
-const CACHE_NAME = "escala-musical-v3";
+﻿const CACHE_NAME = "escala-musical-v3";
 const ASSETS_To_CACHE = [
     "./index.html",
     "./js/app.js",
@@ -34,3 +34,4 @@ self.addEventListener("fetch", (event) => {
         )
     );
 });
+
