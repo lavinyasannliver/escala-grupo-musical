@@ -1,4 +1,4 @@
-// Roteador SPA e Controlador Principal da Aplicação Escala Grupo Musical
+﻿// Roteador SPA e Controlador Principal da Aplicação Escala Grupo Musical
 import { StorageService } from "./services/storage.js";
 import { AuthComponent } from "./components/auth.js";
 import { CantoresComponent } from "./components/cantores.js";
@@ -21,56 +21,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
         switch (hash) {
             case "#home":
+                const escalas = await StorageService.getEscalas();
+                const escalaDestaque = escalas.length > 0 ? escalas[0] : null;
+
                 mainContent.innerHTML = `
-                    <section class="home-hero">
-                        <div class="hero-copy">
-                            <span class="eyebrow">ORGANIZAÇÃO • MÚSICA • COMUNIDADE</span>
-                            <h2>Uma equipe em harmonia começa com uma boa organização.</h2>
-                            <p>Organize as escalas dos cultos, acompanhe os vocalistas e mantenha o repertório de hinos sempre à mão.</p>
-                            <a href="#escalas" class="btn btn-primary hero-cta">Acessar escalas <span aria-hidden="true">→</span></a>
-                        </div>
-                        <div class="hero-art" aria-hidden="true">
-                            <div class="music-orbit orbit-one"></div>
-                            <div class="music-orbit orbit-two"></div>
-                            <div class="music-note">♪</div>
-                            <span class="art-caption">Servir com excelência</span>
+                    <section class="card" style="text-align: center; background: linear-gradient(135deg, #1a365d 0%, #2c4c7c 100%); color: white; padding: 2.5rem 1.5rem;">
+                        <h2 style="color: #ffffff; font-size: 1.8rem; margin-bottom: 0.5rem;">🎵 Escala do Grupo Musical 🎵</h2>
+                        <p style="color: #f7d6df; font-size: 1.05rem; margin-bottom: 1.5rem;">Acompanhe os cultos, vocalistas e hinos da semana de forma rápida e prática.</p>
+                        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                            <a href="#escalas" class="btn btn-primary" style="background-color: #b84a62; text-decoration: none;">Ver Todas as Escalas</a>
+                            <a href="#hinos" class="btn btn-secondary" style="background-color: rgba(255,255,255,0.2); color: white; text-decoration: none;">Consultar Repertório</a>
                         </div>
                     </section>
 
-                    <section class="home-section" aria-labelledby="quick-access-title">
-                        <div class="section-heading">
-                            <span class="eyebrow">SEU ESPAÇO DE ORGANIZAÇÃO</span>
-                            <h2 id="quick-access-title">O que você deseja fazer?</h2>
-                            <p>Acesse rapidamente as principais áreas do sistema.</p>
-                        </div>
-                        <div class="quick-grid">
-                            <a class="quick-card quick-card-featured" href="#escalas">
-                                <span class="quick-icon" aria-hidden="true">♫</span>
-                                <span class="quick-card-title">Escalas</span>
-                                <span class="quick-card-description">Monte, consulte e organize as equipes dos cultos.</span>
-                                <span class="quick-card-link">Acessar área <span aria-hidden="true">→</span></span>
-                            </a>
-                            <a class="quick-card" href="#cantores">
-                                <span class="quick-icon" aria-hidden="true">♬</span>
-                                <span class="quick-card-title">Cantores</span>
-                                <span class="quick-card-description">Gerencie os participantes da equipe musical.</span>
-                                <span class="quick-card-link">Acessar área <span aria-hidden="true">→</span></span>
-                            </a>
-                            <a class="quick-card" href="#hinos">
-                                <span class="quick-icon" aria-hidden="true">♪</span>
-                                <span class="quick-card-title">Repertório de hinos</span>
-                                <span class="quick-card-description">Consulte e mantenha os hinos organizados.</span>
-                                <span class="quick-card-link">Acessar área <span aria-hidden="true">→</span></span>
-                            </a>
-                            <a class="quick-card" href="#admin">
-                                <span class="quick-icon" aria-hidden="true">⌘</span>
-                                <span class="quick-card-title">Área administrativa</span>
-                                <span class="quick-card-description">Acesse as ferramentas de gerenciamento.</span>
-                                <span class="quick-card-link">Acessar área <span aria-hidden="true">→</span></span>
-                            </a>
-                        </div>
+                    <section class="card" style="margin-top: 2rem;">
+                        <h3 style="color: var(--primary-color); font-size: 1.3rem; margin-bottom: 1rem; text-align: center;">⭐ Próxima Escala em Destaque</h3>
+                        ${!escalaDestaque ? `
+                            <div style="text-align: center; padding: 2rem; color: #718096;">
+                                <p>Nenhuma escala cadastrada para o próximo culto ainda.</p>
+                                <p style="font-size: 0.9rem; margin-top: 0.5rem;">O líder responsável atualizará em breve.</p>
+                            </div>
+                        ` : `
+                            <div>
+                                ${EscalasComponent.renderCardHtml(escalaDestaque)}
+                            </div>
+                        `}
                     </section>
                 `;
+                if (escalaDestaque) {
+                    EscalasComponent.initListeners(renderRoute);
+                }
                 break;
 
             case "#escalas":
