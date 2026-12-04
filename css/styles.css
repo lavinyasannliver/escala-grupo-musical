@@ -218,3 +218,32 @@ footer {
     }
 }
 
+
+/* Correção crítica para selects de hinos no celular */
+.hino-dropdown {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 100% !important;
+    box-sizing: border-box;
+}
+.hino-select-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    background: #f8fafc;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 0.5rem;
+}
+@media (min-width: 768px) {
+    .hino-select-row {
+        flex-direction: row;
+        align-items: center;
+        background: transparent;
+        padding: 0;
+        border: none;
+    }
+}
+
