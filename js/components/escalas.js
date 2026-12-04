@@ -9,23 +9,23 @@ export const EscalasComponent = {
             <div class="card" style="margin-top: 1.5rem; border-left: 6px solid var(--secondary-color);">
                 <div style="background: #ffffff; padding: 1.8rem; border-radius: 10px; border: 1px solid #e2e8f0;">
                     <div style="text-align: center; border-bottom: 2px solid #f7d6df; padding-bottom: 1rem; margin-bottom: 1.2rem;">
-                        <h3 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 0.2rem;">🎵 ESCALA DO LOUVOR 🎵</h3>
-                        <p style="color: #64748b; font-size: 1rem; font-weight: 600;">📅 Domingo: ${dataFormatada}</p>
+                        <h3 style="color: var(--primary-color); font-size: 1.4rem; margin-bottom: 0.2rem;"> ESCALA DO LOUVOR </h3>
+                        <p style="color: #64748b; font-size: 1rem; font-weight: 600;"> Domingo: ${dataFormatada}</p>
                     </div>
                     
                     <div style="margin-bottom: 1rem;">
-                        <p style="font-size: 1.05rem; margin-bottom: 0.5rem;">🎤 <strong>Cantor(a) Principal:</strong> <span style="color: #b84a62; font-weight: 700;">${esc.cantorPrincipal}</span></p>
-                        <p style="font-size: 1.05rem; margin-bottom: 0.8rem;">👥 <strong>Backing Vocals:</strong> ${esc.backingVocals.length > 0 ? esc.backingVocals.join(", ") : "Nenhum"}</p>
+                        <p style="font-size: 1.05rem; margin-bottom: 0.5rem;"> <strong>Cantor(a) Principal:</strong> <span style="color: #b84a62; font-weight: 700;">${esc.cantorPrincipal}</span></p>
+                        <p style="font-size: 1.05rem; margin-bottom: 0.8rem;"> <strong>Backing Vocals:</strong> ${esc.backingVocals.length > 0 ? esc.backingVocals.join(", ") : "Nenhum"}</p>
                     </div>
 
                     <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px dashed #cbd5e0; margin-bottom: 1rem;">
-                        <p style="font-size: 1.05rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem;">🎶 Hinos do Culto:</p>
+                        <p style="font-size: 1.05rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem;">� Hinos do Culto:</p>
                         <ul style="margin-left: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem;">
                             ${esc.hinos.map(h => `<li><strong>${h.titulo}</strong> — <span style="background: #f7d6df; padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: bold;">Tom: ${h.tom}</span> ${h.versao ? `(${h.versao})` : ""}</li>`).join("")}
                         </ul>
                     </div>
 
-                    ${esc.observacoes ? `<p style="font-style: italic; color: #475569; margin-bottom: 1rem;">📌 <strong>Obs:</strong> ${esc.observacoes}</p>` : ""}
+                    ${esc.observacoes ? `<p style="font-style: italic; color: #475569; margin-bottom: 1rem;"> <strong>Obs:</strong> ${esc.observacoes}</p>` : ""}
                 </div>
 
                 ${isAdmin ? `
@@ -134,10 +134,10 @@ export const EscalasComponent = {
 
                 const historico = await StorageService.verificarHistoricoHino(hinoId);
                 if (historico) {
-                    alertaSpan.textContent = `⚠️ Cantado há ${historico.semanasAtras} sem. (${new Date(historico.dataDomingo + "T00:00:00").toLocaleDateString("pt-BR")})`;
+                    alertaSpan.textContent = ` Cantado há ${historico.semanasAtras} sem. (${new Date(historico.dataDomingo + "T00:00:00").toLocaleDateString("pt-BR")})`;
                     alertaSpan.style.color = "#c0392b";
                 } else {
-                    alertaSpan.textContent = `✅ Hino não cantado recentemente`;
+                    alertaSpan.textContent = ` Hino não cantado recentemente`;
                     alertaSpan.style.color = "#27ae60";
                 }
             });
@@ -191,4 +191,5 @@ export const EscalasComponent = {
         });
     }
 };
+
 

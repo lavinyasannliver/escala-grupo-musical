@@ -1,14 +1,14 @@
-import { StorageService } from '../services/storage.js';
+﻿import { StorageService } from '../services/storage.js';
 
 export const AuthComponent = {
     render() {
         const isAdmin = StorageService.isAdminAuthenticated();
         return `
             <div class="card auth-card">
-                <h3>Área Administrativa (Líder / Assistente)</h3>
+                <h3>Ãrea Administrativa (LÃ­der / Assistente)</h3>
                 ${isAdmin ? `
-                    <p class="success-msg">🔓 Você está autenticado como Administrador.</p>
-                    <button id="btn-logout" class="btn btn-danger">Sair / Bloquear Edição</button>
+                    <p class="success-msg">ðŸ”“ VocÃª estÃ¡ autenticado como Administrador.</p>
+                    <button id="btn-logout" class="btn btn-danger">Sair / Bloquear EdiÃ§Ã£o</button>
                 ` : `
                     <p>Digite a senha de acesso administrativo para cadastrar e editar cantores e hinos.</p>
                     <div class="form-group">
@@ -29,13 +29,13 @@ export const AuthComponent = {
             btnLogin.addEventListener('click', () => {
                 const pinInput = document.getElementById('admin-pin');
                 const pin = pinInput ? pinInput.value.trim() : '';
-                // Senha simples padrão para demonstração/uso local
+                // Senha simples padrÃ£o para demonstraÃ§Ã£o/uso local
                 if (pin === '1234' || pin === 'lider2026' || pin === 'admin') {
                     StorageService.setAdminAuthenticated(true);
                     alert('Autenticado com sucesso!');
                     if (onAuthChange) onAuthChange();
                 } else {
-                    alert('Senha incorreta! (Dica padrão para teste: 1234)');
+                    alert('Senha incorreta! (Dica padrÃ£o para teste: 1234)');
                 }
             });
         }
@@ -43,12 +43,13 @@ export const AuthComponent = {
         if (btnLogout) {
             btnLogout.addEventListener('click', () => {
                 StorageService.setAdminAuthenticated(false);
-                alert('Sessão encerrada.');
+                alert('SessÃ£o encerrada.');
                 if (onAuthChange) onAuthChange();
             });
         }
     }
 };
+
 
 
 

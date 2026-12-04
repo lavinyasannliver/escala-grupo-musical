@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 mainContent.innerHTML = `
                     <div style="margin-bottom: 1.5rem; text-align: center;">
-                        <h2 style="color: var(--primary-color); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.3rem;">🎵 Escala da Semana 🎵</h2>
+                        <h2 style="color: var(--primary-color); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.3rem;">Escala da Semana </h2>
                         <p style="color: #64748b; font-size: 0.95rem;">Confira abaixo os vocalistas e hinos escalados para o culto.</p>
                     </div>
 
@@ -82,3 +82,4 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("hashchange", renderRoute);
     renderRoute();
 });
+
