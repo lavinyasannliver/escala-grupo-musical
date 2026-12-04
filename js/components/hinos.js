@@ -45,33 +45,26 @@ export const HinosComponent = {
                     <input type="text" id="search-hino" placeholder="Pesquisar hino por título ou tom..." class="form-control">
                 </div>
 
-                <div class="table-responsive">
-                    <table class="data-table" id="hinos-table">
-                        <thead>
-                            <tr>
-                                <th>Título</th>
-                                <th>Tom</th>
-                                <th>Versão</th>
-                                <th>Referência</th>
-                                <th>Observações</th>
-                                ${isAdmin ? "<th>Ações</th>" : ""}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${hinos.length === 0 ? `<tr><td colspan="${isAdmin ? 6 : 5}" class="text-center">Nenhum hino cadastrado.</td></tr>` : 
-                                hinos.map(h => `
-                                    <tr data-titulo="${h.titulo.toLowerCase()}">
-                                        <td><strong>${h.titulo}</strong></td>
-                                        <td><span class="badge-tom">${h.tom}</span></td>
-                                        <td>${h.versao || "-"}</td>
-                                        <td>${h.link ? `<a href="${h.link}" target="_blank" class="link-ref">Ouvir/Cifra</a>` : "-"}</td>
-                                        <td>${h.obs || "-"}</td>
-                                        ${isAdmin ? `<td><button class="btn btn-sm btn-danger btn-delete-hino" data-id="${h.id}">Excluir</button></td>` : ""}
-                                    </tr>
-                                `).join("")
-                            }
-                        </tbody>
-                    </table>
+                <div class="hinos-list-container" style="margin-top: 1rem;">
+                    ${hinos.length === 0 ? `<p style="text-align: center; color: #718096; padding: 2rem;">Nenhum hino cadastrado.</p>` : 
+                        hinos.map(h => `
+                            <div class="hino-card-item" data-titulo="${h.titulo.toLowerCase()}" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                    <h4 style="color: var(--primary-color); font-size: 1.1rem; font-weight: 700;">${h.titulo}</h4>
+                                    <span class="badge-tom">${h.tom}</span>
+                                </div>
+                                <p style="font-size: 0.9rem; color: #4a5568; margin-bottom: 0.3rem;"><strong>Versão:</strong> ${h.versao || "Geral"}</p>
+                                ${h.link ? `<p style="font-size: 0.9rem; margin-bottom: 0.3rem;"><a href="${h.link}" target="_blank" class="link-ref">Ouvir / Cifra</a></p>` : ""}
+                                ${h.obs ? `<p style="font-size: 0.85rem; color: #718096; font-style: italic; margin-bottom: 0.5rem;">Obs: ${h.obs}</p>` : ""}
+                                
+                                ${isAdmin ? `
+                                    <div style="display: flex; justify-content: flex-end; margin-top: 0.8rem; border-top: 1px solid #f1f5f9; padding-top: 0.6rem;">
+                                        <button class="btn btn-sm btn-danger btn-delete-hino" data-id="${h.id}">Excluir Hino</button>
+                                    </div>
+                                ` : ""}
+                            </div>
+                        `).join("")
+                    }
                 </div>
             </div>
         `;
@@ -107,13 +100,13 @@ export const HinosComponent = {
         if (searchInput) {
             searchInput.addEventListener("input", (e) => {
                 const term = e.target.value.toLowerCase();
-                const rows = document.querySelectorAll("#hinos-table tbody tr");
-                rows.forEach(row => {
-                    const titulo = row.getAttribute("data-titulo") || "";
+                const cards = document.querySelectorAll(".hino-card-item");
+                cards.forEach(card => {
+                    const titulo = card.getAttribute("data-titulo") || "";
                     if (titulo.includes(term)) {
-                        row.style.display = "";
+                        card.style.display = "";
                     } else {
-                        row.style.display = "none";
+                        card.style.display = "none";
                     }
                 });
             });

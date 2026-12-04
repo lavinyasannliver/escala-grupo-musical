@@ -1,4 +1,4 @@
-﻿import { StorageService } from "../services/storage.js";
+import { StorageService } from "../services/storage.js";
 
 export const CantoresComponent = {
     async render() {
@@ -6,33 +6,36 @@ export const CantoresComponent = {
         const isAdmin = StorageService.isAdminAuthenticated();
 
         return `
-            <div class="card">
-                <h2>Gerenciamento de Cantores</h2>
-                <p>Consulte a lista de vocalistas e integrantes do grupo musical.</p>
+            <div class="card" style="margin-bottom: 2rem;">
+                <h2 style="margin-bottom: 0.5rem;">Gerenciamento de Cantores</h2>
+                <p style="margin-bottom: 1.5rem; color: #64748b;">Consulte a lista de vocalistas e integrantes do grupo musical.</p>
 
                 ${isAdmin ? `
-                    <form id="form-add-cantor" class="form-inline" style="margin-top: 1.5rem;">
-                        <input type="text" id="nome-cantor" placeholder="Nome completo do cantor(a)" required class="form-control">
-                        <button type="submit" class="btn btn-success">Cadastrar Cantor</button>
-                    </form>
+                    <div class="card" style="background-color: #fafbfc; border: 2px dashed #b84a62; margin-bottom: 2rem; padding: 1.5rem;">
+                        <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Cadastrar Novo Cantor</h3>
+                        <form id="form-add-cantor" class="form-inline">
+                            <input type="text" id="nome-cantor" placeholder="Nome completo do cantor(a)" required class="form-control">
+                            <button type="submit" class="btn btn-success">Cadastrar</button>
+                        </form>
+                    </div>
                 ` : ``}
 
-                <div class="table-responsive" style="margin-top: 1.5rem;">
-                    <table class="data-table">
+                <div class="table-responsive" style="margin-top: 1rem;">
+                    <table class="data-table" style="width: 100%; border-collapse: collapse;">
                         <thead>
-                            <tr>
-                                <th>Nome do Cantor(a)</th>
-                                <th>Status</th>
-                                ${isAdmin ? "<th>Ações</th>" : ""}
+                            <tr style="border-bottom: 2px solid #e2e8f0;">
+                                <th style="padding: 0.8rem; text-align: left;">Nome do Cantor(a)</th>
+                                <th style="padding: 0.8rem; text-align: left;">Status</th>
+                                ${isAdmin ? '<th style="padding: 0.8rem; text-align: right;">Ações</th>' : ""}
                             </tr>
                         </thead>
                         <tbody>
-                            ${cantores.length === 0 ? `<tr><td colspan="${isAdmin ? 3 : 2}" class="text-center">Nenhum cantor cadastrado.</td></tr>` : 
+                            ${cantores.length === 0 ? `<tr><td colspan="${isAdmin ? 3 : 2}" class="text-center" style="padding: 1.5rem;">Nenhum cantor cadastrado.</td></tr>` : 
                                 cantores.map(c => `
-                                    <tr>
-                                        <td><strong>${c.nome}</strong></td>
-                                        <td><span class="badge active">Ativo</span></td>
-                                        ${isAdmin ? `<td><button class="btn btn-sm btn-danger btn-delete-cantor" data-id="${c.id}">Excluir</button></td>` : ""}
+                                    <tr style="border-bottom: 1px solid #edf2f7;">
+                                        <td style="padding: 0.9rem 0.8rem;"><strong>${c.nome}</strong></td>
+                                        <td style="padding: 0.9rem 0.8rem;"><span class="badge active">Ativo</span></td>
+                                        ${isAdmin ? `<td style="padding: 0.9rem 0.8rem; text-align: right;"><button class="btn btn-sm btn-danger btn-delete-cantor" data-id="${c.id}">Excluir</button></td>` : ""}
                                     </tr>
                                 `).join("")
                             }
