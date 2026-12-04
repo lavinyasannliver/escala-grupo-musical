@@ -5,10 +5,10 @@ export const AuthComponent = {
         const isAdmin = StorageService.isAdminAuthenticated();
         return `
             <div class="card auth-card" style="margin-bottom: 2rem;">
-                <h3 style="margin-bottom: 0.5rem; color: var(--primary-color);">Área Administrativa (Líder / Assistente)</h3>
+                <h3 style="margin-bottom: 0.5rem; color: var(--primary-color);">Area Administrativa (Lider / Assistente)</h3>
                 ${isAdmin ? `
-                    <p class="success-msg" style="margin-top: 1rem;">Você está autenticado como Administrador.</p>
-                    <button id="btn-logout" class="btn btn-danger" style="margin-top: 0.8rem;">Sair / Bloquear Edição</button>
+                    <p class="success-msg" style="margin-top: 1rem;">Voce esta autenticado como Administrador.</p>
+                    <button id="btn-logout" class="btn btn-danger" style="margin-top: 0.8rem;">Sair / Bloquear Edicao</button>
                 ` : `
                     <p style="margin-top: 0.5rem; margin-bottom: 1.2rem; color: #64748b;">Digite a senha de acesso administrativo para cadastrar e gerenciar cantores e hinos.</p>
                     <div class="form-group" style="margin-bottom: 1.2rem;">
@@ -34,7 +34,7 @@ export const AuthComponent = {
                     alert("Autenticado com sucesso!");
                     if (onAuthChange) onAuthChange();
                 } else {
-                    alert("Senha incorreta! (Dica padrão para teste: 1234)");
+                    alert("Senha incorreta! (Dica padrao para teste: 1234)");
                 }
             });
         }
@@ -42,7 +42,7 @@ export const AuthComponent = {
         if (btnLogout) {
             btnLogout.addEventListener("click", () => {
                 StorageService.setAdminAuthenticated(false);
-                alert("Sessão encerrada.");
+                alert("Sessao encerrada.");
                 if (onAuthChange) onAuthChange();
             });
         }
