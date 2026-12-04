@@ -76,21 +76,21 @@ export const EscalasComponent = {
                             <div class="form-group full-width">
                                 <label>Hinos do Culto (Selecione até 3 hinos)</label>
                                 <div id="hinos-container" style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.5rem;">
-                                    <div class="hino-select-row" style="display: flex; gap: 1rem; align-items: center;">
+                                    <div class="hino-select-row" class="hino-select-row">
                                         <select name="hino-item" class="form-control hino-dropdown" required>
                                             <option value="">Selecione um hino...</option>
                                             ${hinos.map(h => `<option value="${h.id}">${h.titulo} (Tom: ${h.tom})</option>`).join("")}
                                         </select>
                                         <span class="hino-alerta" style="font-size: 0.85rem; font-weight: 600; min-width: 220px;"></span>
                                     </div>
-                                    <div class="hino-select-row" style="display: flex; gap: 1rem; align-items: center;">
+                                    <div class="hino-select-row" class="hino-select-row">
                                         <select name="hino-item" class="form-control hino-dropdown">
                                             <option value="">Selecione o 2º hino (opcional)...</option>
                                             ${hinos.map(h => `<option value="${h.id}">${h.titulo} (Tom: ${h.tom})</option>`).join("")}
                                         </select>
                                         <span class="hino-alerta" style="font-size: 0.85rem; font-weight: 600; min-width: 220px;"></span>
                                     </div>
-                                    <div class="hino-select-row" style="display: flex; gap: 1rem; align-items: center;">
+                                    <div class="hino-select-row" class="hino-select-row">
                                         <select name="hino-item" class="form-control hino-dropdown">
                                             <option value="">Selecione o 3º hino (opcional)...</option>
                                             ${hinos.map(h => `<option value="${h.id}">${h.titulo} (Tom: ${h.tom})</option>`).join("")}
@@ -191,3 +191,4 @@ export const EscalasComponent = {
         });
     }
 };
+

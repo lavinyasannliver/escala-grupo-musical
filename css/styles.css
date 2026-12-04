@@ -190,3 +190,31 @@ footer {
     .form-grid { grid-template-columns: repeat(2, 1fr); }
     .form-group.full-width { grid-column: 1 / -1; }
 }
+
+/* Ajustes Mobile para Seleção de Hinos */
+.hino-select-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    background: #f8fafc;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+.hino-alerta {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+@media (min-width: 768px) {
+    .hino-select-row {
+        flex-direction: row;
+        align-items: center;
+        background: transparent;
+        padding: 0;
+        border: none;
+    }
+    .hino-dropdown {
+        flex: 1;
+    }
+}
+
