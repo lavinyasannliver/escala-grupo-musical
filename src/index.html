@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala Musical</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6c7a89">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="header-left">
+                <h1>Escala Musical</h1>
+                <button id="btn-install-pwa" class="btn-install" style="display: none;" title="Instalar Aplicativo no Dispositivo">
+                    📲 Baixar App
+                </button>
+            </div>
+            <nav id="nav-menu">
+                <a href="#home" class="nav-link active">Início</a>
+                <a href="#escalas" class="nav-link">Escalas</a>
+                <a href="#cantores" class="nav-link">Cantores</a>
+                <a href="#hinos" class="nav-link">Hinos</a>
+                <a href="#admin" class="nav-link">Área Admin</a>
+            </nav>
+        </header>
+        <main id="main-content">
+            <section id="welcome-section" class="card">
+                <h2>Bem-vindo ao Sistema de Escalas</h2>
+                <p>Gerencie escalas de cultos, cantores e hinos com facilidade, controle de histórico e exportação para WhatsApp.</p>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2026 - Escala Grupo Musical </p>
+        </footer>
+    </div>
+
+    <!-- External Libraries via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+    
+    <!-- App Scripts & PWA Service Worker -->
+    <script type="module" src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker registrado:', reg.scope))
+                    .catch(err => console.log('Erro SW:', err));
+            });
+        }
+
+        // Captura de evento de instalação PWA
+        let deferredPrompt;
+        const installBtn = document.getElementById('btn-install-pwa');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if (installBtn) {
+                installBtn.style.display = 'inline-flex';
+            }
+        });
+
+        if (installBtn) {
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        console.log('Usuário aceitou a instalação do PWA');
+                    }
+                    deferredPrompt = null;
+                    installBtn.style.display = 'none';
+                }
+            });
+        }
+
+        window.addEventListener('appinstalled', () => {
+            if (installBtn) {
+                installBtn.style.display = 'none';
+            }
+            console.log('PWA instalado com sucesso.');
+        });
+    </script>
+</body>
+</html>
