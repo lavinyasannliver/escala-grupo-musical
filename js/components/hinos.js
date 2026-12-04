@@ -6,14 +6,14 @@ export const HinosComponent = {
         const isAdmin = StorageService.isAdminAuthenticated();
 
         return `
-            <div class="card">
-                <h2>Repertório de Hinos</h2>
-                <p>Consulte hinos com seus respectivos tons, versões e links de referência.</p>
+            <div class="card" style="margin-bottom: 2rem;">
+                <h2 style="margin-bottom: 0.5rem;">Repertório de Hinos</h2>
+                <p style="margin-bottom: 1.5rem; color: #64748b;">Consulte os hinos cadastrados com seus tons, versões e referências.</p>
 
                 ${isAdmin ? `
-                    <div class="card" style="background-color: #fafbfc; border: 2px dashed #b84a62; margin-top: 1.5rem;">
-                        <h3>Cadastrar Novo Hino</h3>
-                        <form id="form-add-hino" class="form-grid" style="margin-top: 1rem;">
+                    <div class="card" style="background-color: #fafbfc; border: 2px dashed #b84a62; margin-bottom: 2rem; padding: 1.5rem;">
+                        <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Cadastrar Novo Hino</h3>
+                        <form id="form-add-hino" class="form-grid">
                             <div class="form-group">
                                 <label for="hino-titulo">Título do Hino *</label>
                                 <input type="text" id="hino-titulo" placeholder="Ex: Grandioso És Tu" required class="form-control">
@@ -41,27 +41,29 @@ export const HinosComponent = {
                     </div>
                 ` : ``}
 
-                <div class="search-box" style="margin-top: 1.5rem; margin-bottom: 1rem;">
+                <div class="search-box" style="margin-bottom: 1.5rem;">
                     <input type="text" id="search-hino" placeholder="Pesquisar hino por título ou tom..." class="form-control">
                 </div>
 
-                <div class="hinos-list-container" style="margin-top: 1rem;">
+                <div class="hinos-grid" style="display: grid; grid-template-columns: 1fr; gap: 1rem;" id="hinos-container-list">
                     ${hinos.length === 0 ? `<p style="text-align: center; color: #718096; padding: 2rem;">Nenhum hino cadastrado.</p>` : 
                         hinos.map(h => `
-                            <div class="hino-card-item" data-titulo="${h.titulo.toLowerCase()}" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
-                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;">
-                                    <h4 style="color: var(--primary-color); font-size: 1.1rem; font-weight: 700;">${h.titulo}</h4>
-                                    <span class="badge-tom">${h.tom}</span>
+                            <div class="hino-card-item" data-titulo="${h.titulo.toLowerCase()}" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03); display: flex; flex-direction: column; gap: 0.6rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.8rem;">
+                                    <h4 style="color: var(--primary-color); font-size: 1.15rem; font-weight: 700; line-height: 1.3;">${h.titulo}</h4>
+                                    <span class="badge-tom" style="font-size: 0.9rem; padding: 0.2rem 0.6rem;">${h.tom}</span>
                                 </div>
-                                <p style="font-size: 0.9rem; color: #4a5568; margin-bottom: 0.3rem;"><strong>Versão:</strong> ${h.versao || "Geral"}</p>
-                                ${h.link ? `<p style="font-size: 0.9rem; margin-bottom: 0.3rem;"><a href="${h.link}" target="_blank" class="link-ref">Ouvir / Cifra</a></p>` : ""}
-                                ${h.obs ? `<p style="font-size: 0.85rem; color: #718096; font-style: italic; margin-bottom: 0.5rem;">Obs: ${h.obs}</p>` : ""}
+                                <div style="display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.95rem; color: #4a5568;">
+                                    <p><strong>Versão:</strong> ${h.versao || "Geral"}</p>
+                                    ${h.link ? `<p><strong>Referência:</strong> <a href="${h.link}" target="_blank" class="link-ref" style="font-weight: 600;">Ouvir / Cifra</a></p>` : ""}
+                                    ${h.obs ? `<p style="color: #64748b; font-style: italic; font-size: 0.9rem; margin-top: 0.2rem;">Obs: ${h.obs}</p>` : ""}
+                                </div>
                                 
                                 ${isAdmin ? `
-                                    <div style="display: flex; justify-content: flex-end; margin-top: 0.8rem; border-top: 1px solid #f1f5f9; padding-top: 0.6rem;">
+                                    <div style="display: flex; justify-content: flex-end; margin-top: 0.5rem; border-top: 1px solid #f1f5f9; padding-top: 0.8rem;">
                                         <button class="btn btn-sm btn-danger btn-delete-hino" data-id="${h.id}">Excluir Hino</button>
                                     </div>
-                                ` : ""}
+                                ` : ``}
                             </div>
                         `).join("")
                     }
