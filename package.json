@@ -2,11 +2,11 @@
   "name": "escala-grupo-musical",
   "version": "1.0.0",
   "description": "Aplicação web para automação e organização de escala de vocalistas e hinos para cultos.",
-  "main": "src/index.html",
+  "main": "index.html",
   "scripts": {
-    "start": "npx serve src",
-    "lint": "npx eslint src/**/*.js",
-    "format": "npx prettier --write \"src/**/*.{html,css,js}\""
+    "start": "npx serve .",
+    "lint": "npx eslint \"js/**/*.js\"",
+    "format": "npx prettier --write \"**/*.{html,css,js}\""
   },
   "keywords": [
     "escala",

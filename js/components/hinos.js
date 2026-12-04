@@ -1,4 +1,4 @@
-﻿import { StorageService } from './services/storage.js';
+import { StorageService } from '../services/storage.js';
 
 export const HinosComponent = {
     async render() {

@@ -1,6 +1,3 @@
-﻿{
-  "version": 2,
-  "rewrites": [
-    { "source": "/((?!assets|components|services|css|js|sw.js|manifest.json|app.js|index.html).*)", "destination": "/index.html" }
-  ]
+{
+  "version": 2
 }
