@@ -1,14 +1,14 @@
-/* Design System — Paleta Elegante Baseada em Referência */
+/* Design System — Cores Vivas e Marcantes (Base Elegante) */
 :root {
-    --primary-color: #24394C;        /* Azul escuro profundo (Navy) */
-    --primary-dark: #1b2c3a;         
-    --secondary-color: #A66B7B;      /* Rosa / Vinho acinzentado elegante */
-    --accent-color: #A66B7B;         
-    --success-color: #88b04b;        
-    --danger-color: #d9534f;         
-    --background-color: #E6E3E3;     /* Cinza claro neutro / Gelo da referência */
-    --card-background: #ffffff;      /* Branco puro para os cards */
-    --text-color: #24394C;           /* Texto baseado no azul escuro principal */
+    --primary-color: #1a365d;        /* Navy Azul Profundo e Vivo */
+    --primary-dark: #0f223f;         
+    --secondary-color: #b84a62;      /* Vinho / Rose Vivo e Marcante */
+    --accent-color: #b84a62;         
+    --success-color: #27ae60;        /* Verde Vivo */
+    --danger-color: #c0392b;         /* Vermelho Vivo */
+    --background-color: #f1f3f6;     /* Gelo Claro Neutro */
+    --card-background: #ffffff;      /* Branco Puro */
+    --text-color: #1a365d;           /* Texto Escuro de Alto Contraste */
     --border-radius: 12px;           
     --transition: all 0.3s ease;
 }
